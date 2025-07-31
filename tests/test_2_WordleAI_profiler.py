@@ -14,7 +14,7 @@ try:
     from WordleAI import WordleAI as WordleAI
 except ModuleNotFoundError:
     print("WordleAI.py is not found.")
-    
+
 from wordle_secret_words import get_secret_words
 from valid_wordle_guesses import get_valid_wordle_guesses
 
@@ -70,7 +70,7 @@ class Test_Wordle_get_AI_guess(unittest.TestCase):
 
           self.assertGreaterEqual(len(guesses), 1, "Length of guesses should be at least 1")
           self.assertLessEqual(len(guesses), 6, "Length of guesses should be less than or equal to 6.")
-          
+
           for guess in guesses:
             self.assertEqual(True, isinstance(guess, str), "Returned guesses should be strings.")
             self.assertEqual(guess in self.valid_guesses, True, "Returned guess should be a valid Wordle guess.")
@@ -78,17 +78,17 @@ class Test_Wordle_get_AI_guess(unittest.TestCase):
           if secret_word==guesses[len(guesses)-1]:
               wins += 1
               skill += len(guesses)
-          
+
           self.assertTrue(total_time < MAX_TIMEOUT_SECONDS, f"The test timed out after {MAX_TIMEOUT_SECONDS / 60} minutes. See if you can improve the efficiency of get_AI_guess.")
-      
+
       print("*"*19)
       print("Test: AI Player - Basic Profiler (huffled wordlist w/ all possible Wordle answers")
       print(f"Total Games: {numWords}")
       accuracy = (wins/numWords)*100
-      if wins>0: 
+      if wins>0:
          skill = skill/wins
       else:
-         skill = 0   
+         skill = 0
       print(f"Wins: {wins}  Accuracy: {round(accuracy, 2)}%  Avg Guesses per win: {skill}   Avg time per guess: {round(total_time/numWords, 5)}s")
       print("*"*20)
 
@@ -111,7 +111,7 @@ class Test_Wordle_get_AI_guess(unittest.TestCase):
 
           self.assertGreaterEqual(len(guesses), 1, "Length of guesses should be at least 1")
           self.assertLessEqual(len(guesses), 6, "Length of guesses should be less than or equal to 6.")
-          
+
           for guess in guesses:
             self.assertEqual(True, isinstance(guess, str), "Returned guesses should be strings.")
             self.assertEqual(guess in self.valid_guesses, True, "Returned guess should be a valid Wordle guess.")
@@ -119,20 +119,20 @@ class Test_Wordle_get_AI_guess(unittest.TestCase):
           if secret_word==guesses[len(guesses)-1]:
               wins += 1
               skill += len(guesses)
-          
+
           self.assertTrue(total_time < MAX_TIMEOUT_SECONDS, f"The test timed out after {MAX_TIMEOUT_SECONDS / 60} minutes. See if you can improve the efficiency of get_AI_guess.")
-      
+
       print("*"*19)
       print("Test: AI Player - Hardest Words for Humans (per NY Times)")
       print(f"Total Games: {numWords}")
       accuracy = (wins/numWords)*100
-      if wins>0: 
+      if wins>0:
          skill = skill/wins
       else:
-         skill = 0   
+         skill = 0
       print(f"Wins: {wins}  Accuracy: {round(accuracy, 2)}%  Avg Guesses per win: {skill}   Avg time per guess: {round(total_time/numWords, 5)}s")
       print("*"*20)
-  
+
   def test_4(self):
       """AI Player - Advanced Profiler (shuffled wordlist w/ randomly chosen words from the list of valid guesses)"""
       wins = 0
@@ -144,6 +144,8 @@ class Test_Wordle_get_AI_guess(unittest.TestCase):
       random.shuffle(random_word_list)
       random_word_list = random_word_list[0:numWords]
 
+      self.AI = WordleAI(self.valid_guesses, random_word_list)
+
       for secret_word in random_word_list:
           self.assertEqual(len(self.AI.possible_answers), len(self.possible_answers), "WordleAI should not modify it's possible_answers data attribute")
           self.assertEqual(len(self.AI.valid_guesses), len(self.valid_guesses), "WordleAI should not modify it's valid_guesses data attribute")
@@ -154,7 +156,7 @@ class Test_Wordle_get_AI_guess(unittest.TestCase):
 
           self.assertGreaterEqual(len(guesses), 1, "Length of guesses should be at least 1")
           self.assertLessEqual(len(guesses), 6, "Length of guesses should be less than or equal to 6.")
-          
+
           for guess in guesses:
             self.assertEqual(True, isinstance(guess, str), "Returned guesses should be strings.")
             self.assertEqual(guess in self.valid_guesses, True, "Returned guess should be a valid Wordle guess.")
@@ -162,19 +164,19 @@ class Test_Wordle_get_AI_guess(unittest.TestCase):
           if secret_word==guesses[len(guesses)-1]:
               wins += 1
               skill += len(guesses)
-          
+
           self.assertTrue(total_time < MAX_TIMEOUT_SECONDS, f"The test timed out after {MAX_TIMEOUT_SECONDS / 60} minutes. See if you can improve the efficiency of get_AI_guess.")
-      
+
       print("*"*19)
       print("Test: AI Player - Advanced Profiler (shuffled wordlist w/ randomly chosen words from the list of valid guesses)")
       print(f"Total Games: {numWords}")
       accuracy = (wins/numWords)*100
-      if wins>0: 
+      if wins>0:
          skill = skill/wins
       else:
-         skill = 0   
+         skill = 0
       print(f"Wins: {wins}  Accuracy: {round(accuracy, 2)}%  Avg Guesses per win: {skill}   Avg time per guess: {round(total_time/numWords, 5)}s")
       print("*"*20)
-  
+
 if __name__ == '__main__':
    	unittest.main()

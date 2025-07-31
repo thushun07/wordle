@@ -83,13 +83,17 @@ class Wordle:
 
     def play(self):
 
-        secret_word =  self.generate_secret_word()
+        secret_word = self.generate_secret_word()
 
         while True:
-
             guess = input("Enter a word: ").upper() #asks user input
 
+            if guess == "H":
+                print("Here is your hint: " + self.ai.guess(self.all_prev_guess, self.ai.feedback_string))
+                continue
+
             if not self.is_valid_word(guess): #if not valid
+
                 print("Invalid guess or already guessed!")
                 continue
 
